@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import QRCode from 'qrcode'
 import { BallChip, StatusBadge } from '../components/ScoreParts'
 import { formatToss, teamName } from '../lib/cricket'
+import { isScoreWindow } from '../lib/scoreWindow'
 import { useMatch } from '../lib/useMatch'
 
 export default function TvScoreboard() {
@@ -73,12 +74,22 @@ export default function TvScoreboard() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            to={`/match/${m.id}`}
-            className="rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition"
-          >
-            ← Exit TV mode
-          </Link>
+          {isScoreWindow() ? (
+            <button
+              type="button"
+              onClick={() => window.close()}
+              className="rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition"
+            >
+              ✕ Close window
+            </button>
+          ) : (
+            <Link
+              to={`/match/${m.id}`}
+              className="rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800 transition"
+            >
+              ← Exit TV mode
+            </Link>
+          )}
           {qrUrl && (
             <div className="hidden sm:flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-1.5">
               <img src={qrUrl} alt="Scan QR code" className="h-12 w-12 rounded" />

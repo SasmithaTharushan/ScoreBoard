@@ -15,6 +15,7 @@ Score a cricket match ball by ball from your phone and share a link. Everyone wa
 - Automatic innings change, all-out and overs-up detection, and the result ("India won by 3 wickets", "Match tied")
 - Striker, non-striker and bowler names, with automatic strike rotation on odd runs and at the end of each over
 - **Real-time public scoreboard**: share `/match/<id>` and viewers' screens update instantly
+- **Score window**: open the live scores in a separate window for a second screen or projector, while you keep scoring
 - Runs-per-over "worm" chart comparing both innings, over-by-over breakdown, extras and boundary stats
 - Google or email sign-in for scorers; only a match's creator can score it (enforced by Firestore rules)
 - Dark mode, mobile-first layout, installable as an app on phones

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import QRCode from 'qrcode'
 import LiveCard from '../components/LiveCard'
+import ScoreWindowButton from '../components/ScoreWindowButton'
 import { InningsStats, ScorecardTable, WormChart } from '../components/ScoreParts'
 import { useAuth } from '../lib/auth'
 import { matchToCsv } from '../lib/cricket'
@@ -75,6 +76,7 @@ export default function MatchView() {
         <Link to={`/match/${m.id}/tv`} className="btn-ghost" title="Full-screen scoreboard for TV or projector">
           📺 TV mode
         </Link>
+        <ScoreWindowButton matchId={m.id} />
         <button onClick={downloadCsv} className="btn-ghost" title="Download ball-by-ball CSV log">
           📥 CSV
         </button>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import LiveCard from '../components/LiveCard'
+import ScoreWindowButton from '../components/ScoreWindowButton'
 import { useAuth } from '../lib/auth'
 import { teamName, type Dismissal, type Extra, type OnField } from '../lib/cricket'
 import { addBall, closeInnings, undo, type Delivery } from '../lib/scoring'
@@ -114,6 +115,7 @@ export default function Scorer() {
     <div className="mx-auto max-w-2xl space-y-4 pb-24">
       <div className="flex items-center gap-2">
         <h1 className="mr-auto text-lg font-bold">Scorer</h1>
+        <ScoreWindowButton matchId={m.id} />
         <Link to={`/match/${m.id}`} className="btn-ghost">
           Public view ↗
         </Link>
