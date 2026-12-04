@@ -221,18 +221,21 @@ export async function deleteMatch(id: string) {
 }
 
 // ---------------------------------------------------------------- teams
-export function subscribeTeams(cb: (ts: Team[]) => void, onError?: (e: Error) => void): Unsub {
+export function subscribeTeams(uid: string, cb: (ts: Team[]) => void, onError?: (e: Error) => void): Unsub {
+  const byName = (ts: Team[]) => ts.sort((a, b) => a.name.localeCompare(b.name))
   if (firebaseEnabled) {
     let unsub: (() => void) | null = null
     let cancelled = false
     getFirebase()
       .then((fb) => {
         if (!fb || cancelled) return
-        const { collection, orderBy, limit, query, onSnapshot } = fb.firestore
-        const q = query(collection(fb.db, 'teams'), orderBy('name', 'asc'), limit(100))
+        const { collection, where, limit, query, onSnapshot } = fb.firestore
+        // The rules only allow reading your own teams, so the query must ask for exactly those.
+        // Sorting happens here to avoid needing a composite index.
+        const q = query(collection(fb.db, 'teams'), where('ownerId', '==', uid), limit(100))
         unsub = onSnapshot(
           q,
-          (snap) => cb(snap.docs.map((d) => ({ ...(d.data() as Team), id: d.id }))),
+          (snap) => cb(byName(snap.docs.map((d) => ({ ...(d.data() as Team), id: d.id })))),
           (e) => onError?.(e),
         )
       })
@@ -242,7 +245,7 @@ export function subscribeTeams(cb: (ts: Team[]) => void, onError?: (e: Error) =>
       unsub?.()
     }
   }
-  return watchLocal(() => cb(Object.values(readLocalTeams()).sort((a, b) => a.name.localeCompare(b.name))))
+  return watchLocal(() => cb(byName(Object.values(readLocalTeams()).filter((t) => t.ownerId === uid))))
 }
 
 export async function saveTeam(user: AppUser, data: { id?: string; name: string; players: string[] }): Promise<string> {

@@ -32,9 +32,11 @@ export default function NewMatch() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const uid = user?.uid
   useEffect(() => {
-    return subscribeTeams(setSavedTeams)
-  }, [])
+    if (!uid) return
+    return subscribeTeams(uid, setSavedTeams)
+  }, [uid])
 
   if (loading) return null
   if (!user) return <Navigate to="/login" replace />

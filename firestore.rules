@@ -20,8 +20,8 @@ service cloud.firestore {
     }
 
     match /teams/{teamId} {
-      // Anyone signed in can read saved teams.
-      allow read: if request.auth != null;
+      // Saved teams are private to the person who saved them.
+      allow read: if request.auth != null && resource.data.ownerId == request.auth.uid;
 
       // Only the owner can create, update or delete their teams.
       allow create: if request.auth != null
