@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import MatchView from './pages/MatchView'
 
 const Login = lazy(() => import('./pages/Login'))
+const Players = lazy(() => import('./pages/Players'))
 const NewMatch = lazy(() => import('./pages/NewMatch'))
 const Scorer = lazy(() => import('./pages/Scorer'))
 const TvScoreboard = lazy(() => import('./pages/TvScoreboard'))
@@ -46,6 +47,9 @@ export default function App() {
             ScoreBoard
           </Link>
           <div className="ml-auto flex items-center gap-2">
+            <Link to="/players" className="btn-ghost px-3">
+              Players
+            </Link>
             {user ? (
               <>
                 <Link to="/new" className="btn-primary">
@@ -68,6 +72,7 @@ export default function App() {
         <Suspense fallback={<div className="card animate-pulse text-sm text-slate-500">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/players" element={<Players />} />
             <Route path="/login" element={<Login />} />
             <Route path="/new" element={<NewMatch />} />
             <Route path="/match/:id" element={<MatchView />} />

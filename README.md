@@ -10,6 +10,7 @@ Score a cricket match ball by ball from your phone and share a link. Everyone wa
 
 ## Features
 
+- Player stats across matches: runs, best score, average, strike rate, wickets and economy
 - **Ball-by-ball scoring**: runs, fours, sixes, wides, no balls, byes, leg byes and wickets, plus **undo**
 - Overs (e.g. `12.3`), current run rate, **target**, required runs, balls left and **required run rate**
 - Automatic innings change, all-out and overs-up detection, and the result ("India won by 3 wickets", "Match tied")
